@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mohamed</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+:root{--c1:#10b981;--c2:#06b6d4;--bg:#0a0f1e;--card:rgba(255,255,255,.04);--border:rgba(255,255,255,.1)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:#e2e8f0;overflow-x:hidden;line-height:1.7}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,var(--c1),transparent 40%),radial-gradient(circle at 80% 80%,var(--c2),transparent 40%);opacity:.08;z-index:-1}
+nav{position:fixed;top:0;left:0;right:0;background:rgba(10,15,30,.85);backdrop-filter:blur(20px);padding:14px 30px;z-index:100;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+nav .logo{color:#fff;font-weight:800;font-size:1.2rem}
+nav .links a{color:#94a3b8;text-decoration:none;margin:0 12px;font-weight:600;transition:.3s;font-size:.95rem}
+nav .links a:hover{color:var(--c1)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 20px 60px;background:linear-gradient(135deg,var(--c1),var(--c2));position:relative;overflow:hidden}
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.1);animation:float 8s ease-in-out infinite}
+.hero::before{width:450px;height:450px;top:-180px;left:-180px}
+.hero::after{width:550px;height:550px;bottom:-250px;right:-200px;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(40px) rotate(10deg)}}
+.avatar{width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.2);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;font-size:75px;margin-bottom:25px;border:4px solid rgba(255,255,255,.6);box-shadow:0 20px 60px rgba(0,0,0,.4);z-index:2;animation:float 4s ease-in-out infinite}
+.hero h1{font-size:3rem;color:#fff;margin-bottom:15px;z-index:2;text-shadow:0 6px 30px rgba(0,0,0,.4);font-weight:800}
+.hero .subtitle{font-size:1.2rem;color:rgba(255,255,255,.95);max-width:600px;z-index:2;margin-bottom:35px}
+.btn-hero{background:#fff;color:var(--c1);padding:16px 45px;border-radius:50px;font-weight:800;text-decoration:none;font-size:1.05rem;box-shadow:0 15px 40px rgba(0,0,0,.4);transition:.4s;z-index:2;display:inline-block}
+.btn-hero:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+section{padding:90px 20px;max-width:1150px;margin:auto}
+.sec-title{text-align:center;font-size:2.4rem;margin-bottom:55px;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:800}
+.sec-title::after{content:'';display:block;width:80px;height:4px;margin:15px auto 0;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:35px 25px;backdrop-filter:blur(15px);transition:.4s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2));transform:scaleX(0);transform-origin:right;transition:.4s}
+.card:hover::before{transform:scaleX(1)}
+.card:hover{transform:translateY(-10px);border-color:var(--c1);box-shadow:0 25px 60px rgba(0,0,0,.5)}
+.card .icon{font-size:3rem;margin-bottom:18px;display:block}
+.card h3{color:#fff;margin-bottom:12px;font-size:1.3rem;font-weight:700}
+.card p{color:#94a3b8;line-height:1.8;font-size:.95rem}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.gallery div{aspect-ratio:1;background:linear-gradient(135deg,var(--c1),var(--c2));display:flex;align-items:center;justify-content:center;font-size:4rem;transition:.5s;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.4);border-radius:20px}
+.gallery div:hover{transform:scale(1.08) rotate(3deg)}
+.testi{background:var(--card);border:1px solid var(--border);border-right:4px solid var(--c1);padding:25px;border-radius:16px;margin-bottom:18px;backdrop-filter:blur(10px)}
+.testi .stars{color:#fbbf24;margin-bottom:10px}
+.testi p{color:#cbd5e1;font-style:italic;margin-bottom:12px}
+.testi b{color:var(--c1)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.contact-grid a{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:22px;border-radius:18px;text-align:center;text-decoration:none;font-weight:700;transition:.4s;box-shadow:0 10px 30px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;gap:8px}
+.contact-grid a span:first-child{font-size:1.8rem}
+.contact-grid a:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 20px 45px rgba(0,0,0,.6)}
+.wa-float{position:fixed;bottom:22px;left:22px;width:64px;height:64px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;text-decoration:none;box-shadow:0 8px 25px rgba(37,211,102,.7);z-index:999;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.qr-btn{position:fixed;bottom:22px;right:22px;width:64px;height:64px;background:linear-gradient(135deg,var(--c1),var(--c2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.6);z-index:999;border:none}
+footer{text-align:center;padding:45px 20px;color:#64748b;border-top:1px solid var(--border);line-height:2}
+@media(max-width:768px){.hero h1{font-size:2rem}.sec-title{font-size:1.7rem}section{padding:60px 15px}nav{padding:10px 15px}nav .links a{margin:0 6px;font-size:.8rem}nav .logo{font-size:.95rem}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">💻 mohamed</div>
+  <div class="links"><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#gallery">معرض</a><a href="#contact">اتصل</a></div>
+</nav>
+<div class="hero">
+  <div class="avatar">💻</div>
+  <h1>mohamed</h1>
+  <p class="subtitle">مبرمج احترافي</p>
+  <a href="#contact" class="btn-hero">تواصل معنا ✨</a>
+</div>
+<section id="about">
+  <h2 class="sec-title">من نحن</h2>
+  <div class="card" style="text-align:center;max-width:800px;margin:auto;padding:45px">
+    <p style="font-size:1.15rem;line-height:2">مبرمج مواقع ويب والبايثون🫶🏻</p>
+  </div>
+</section>
+<section id="services">
+  <h2 class="sec-title">خدماتنا / منتجاتنا</h2>
+  <div class="cards"><div class="card"><span class="icon">🎯</span><h3>تصميم مواقع</h3><p>جودة عالية وأسعار منافسة</p></div><div class="card"><span class="icon">💎</span><h3>تسويق إلكتروني</h3><p>جودة عالية وأسعار منافسة</p></div><div class="card"><span class="icon">🔥</span><h3>مصمم ادوات بايثون</h3><p>جودة عالية وأسعار منافسة</p></div><div class="card"><span class="icon">✨</span><h3>مصمم بوتات</h3><p>جودة عالية وأسعار منافسة</p></div></div>
+</section>
+<section id="gallery">
+  <h2 class="sec-title">معرض الصور</h2>
+  <div class="gallery"><div style="background-image:url('https://abdoumimi0222-ctrl.github.io/Mm/programmer_1795937324_img1.jpg');background-size:cover;background-position:center;border-radius:20px;aspect-ratio:1;box-shadow:0 8px 30px rgba(0,0,0,.4)"></div></div>
+</section>
+<section>
+  <h2 class="sec-title">آراء زبائننا</h2>
+  <div class="testi"><div class="stars">★★★★★</div><p>"خدمة ممتازة وتعامل راقي"</p><b>— أحمد ب.</b></div>
+  <div class="testi"><div class="stars">★★★★★</div><p>"أفضل تجربة، سرعة وجودة"</p><b>— سارة م.</b></div>
+</section>
+<section id="contact">
+  <h2 class="sec-title">تواصل معنا</h2>
+  <div class="contact-grid"><a href="https://wa.me/21377579854" target="_blank"><span>💬</span><span>واتساب</span></a><a href="tel:21377579854"><span>📞</span><span>21377579854</span></a><a href="https://www.facebook.com/profile.php?id=61576654590660&mibextid=wwXIfr&mibextid=wwXIfr" target="_blank"><span>📘</span><span>فيسبوك</span></a></div>
+</section>
+<footer>
+  <p>© 2026 mohamed - جميع الحقوق محفوظة</p>
+  <p style="font-size:.85rem;margin-top:8px">صنع بواسطة 🤖 @Uhhg22_bot</p>
+</footer>
+<a href="https://wa.me/21377579854" class="wa-float" target="_blank">💬</a>
+<button class="qr-btn" onclick="alert('استخدم @Uhhg22_bot لصنع QR')">🔳</button>
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})}));
+</script>
+</body>
+</html>
