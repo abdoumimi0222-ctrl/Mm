@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohamed</title>
+<style>
+:root {
+    --bg: #070709; --card-bg: #131318;
+    --text: #ffffff; --text-muted: #b8b8c8;
+    --accent: #ffd700; --accent2: #ffb700;
+    --radius: 22px; --shadow: 0 8px 28px rgba(255,215,0,0.22);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+    background: #070709;
+}
+.header {
+    padding: 55px 20px 38px;
+    text-align: center;
+    background: linear-gradient(135deg,#070709,#1c180b);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.vip-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 30px;
+    background: rgba(255, 215, 0, 0.14);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+.logo, .logo-ph {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent);
+    margin: 0 auto 18px;
+    display: block;
+    box-shadow: var(--shadow);
+}
+.logo-ph {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 55px; background: var(--card-bg);
+}
+.store-name { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+.store-desc { color: var(--text-muted); font-size: 15px; }
+.section-title {
+    text-align: center; font-size: 22px; font-weight: 700;
+    margin: 28px 20px 10px; color: var(--text);
+}
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 16px;
+    padding: 20px;
+    max-width: 1020px;
+    margin: 0 auto;
+}
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform .2s, box-shadow .2s;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+.card-img, .card-img-ph {
+    width: 100%; height: 165px; object-fit: cover; display: block;
+}
+.card-img-ph {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 50px; background: var(--bg);
+}
+.card-body { padding: 12px; }
+.card-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.card-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+.price { color: var(--accent); font-weight: 800; font-size: 16px; margin-bottom: 8px; }
+.btn {
+    width: 100%; padding: 9px;
+    background: var(--accent); color: #09090b;
+    border: none; border-radius: calc(var(--radius)/2);
+    font-weight: 800; cursor: pointer; font-family: inherit;
+    transition: background .2s;
+}
+.btn:hover { background: var(--accent2); }
+.gaming-actions { display: flex; flex-direction: column; gap: 6px; }
+.g-btn {
+    display: block; text-align: center; padding: 8px;
+    border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 12px;
+}
+.wa-btn { background: #22c55e; color: #07130b; }
+.ig-btn { background: #e11d48; color: #ffffff; }
+.copy-btn {
+    width: 100%; margin-top: 6px; padding: 7px;
+    border-radius: 10px; border: 1px solid var(--accent);
+    background: transparent; color: var(--accent);
+    font-weight: 700; font-size: 12px; cursor: pointer; font-family: inherit;
+}
+.empty { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+.socials { display: flex; justify-content: center; gap: 10px; padding: 30px 15px; flex-wrap: wrap; }
+.social {
+    padding: 10px 20px; background: var(--card-bg); color: var(--text);
+    text-decoration: none; border-radius: 30px;
+    font-size: 14px; font-weight: 600; box-shadow: var(--shadow);
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: transform .2s;
+}
+.social:hover { transform: scale(1.05); }
+.cart-bar {
+    position: fixed; bottom: 20px; left: 20px;
+    background: var(--accent); color: #09090b;
+    padding: 14px 24px; border-radius: 50px;
+    font-weight: 800; cursor: pointer; z-index: 100;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.35);
+}
+.modal {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75); z-index: 200;
+    align-items: center; justify-content: center; padding: 20px;
+}
+.modal.active { display: flex; }
+.modal-content {
+    background: var(--card-bg); border-radius: var(--radius);
+    padding: 25px; max-width: 500px; width: 100%;
+    max-height: 90vh; overflow-y: auto; color: var(--text);
+}
+.modal-content h2 { margin-bottom: 15px; font-size: 22px; }
+.cart-item {
+    display: flex; justify-content: space-between;
+    padding: 8px 0; border-bottom: 1px solid rgba(128,128,128,0.2);
+    font-size: 14px;
+}
+.modal-total { font-size: 18px; font-weight: 800; margin: 15px 0; color: var(--accent); }
+input, select, textarea {
+    width: 100%; padding: 12px;
+    background: var(--bg); color: var(--text);
+    border: 1px solid var(--text-muted); border-radius: calc(var(--radius)/2);
+    margin-bottom: 10px; font-family: inherit; font-size: 14px;
+}
+.order-btn {
+    width: 100%; padding: 15px;
+    background: var(--accent); color: #09090b;
+    border: none; border-radius: calc(var(--radius)/2);
+    font-weight: 800; font-size: 16px; cursor: pointer;
+    font-family: inherit;
+}
+.close-btn {
+    width: 100%; padding: 10px; background: transparent;
+    color: var(--text-muted); border: none; cursor: pointer;
+    font-family: inherit; margin-top: 8px;
+}
+.toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #09090b;
+    padding: 10px 20px; border-radius: 20px; font-weight: 800;
+    opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 300;
+}
+.toast.show { opacity: 1; }
+@media (max-width: 500px) {
+    .store-name { font-size: 24px; }
+    .products { grid-template-columns: repeat(2,1fr); padding: 12px; gap: 10px; }
+    .card-img, .card-img-ph { height: 120px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+    
+    <div class="logo-ph">⚡</div>
+    <h1 class="store-name">Mohamed</h1>
+    
+</div>
+<h2 class="section-title">🛍️ منتجات السوق</h2>
+<div class="products"><div class="empty"><div style="font-size:60px">📦</div><p>لا توجد منتجات أو حسابات بعد</p></div></div>
+<div class="socials" id="contact"><a href="https://wa.me/0775739854" target="_blank" class="social">💬 واتساب</a><a href="https://www.facebook.com/share/1dJRE7K7g1/?mibextid=wwXIfr" target="_blank" class="social">📘 فيسبوك</a></div>
+
+<div class="cart-bar" onclick="openCart()">🛒 <span id="cartCount">0</span></div>
+<div class="modal" id="cartModal">
+    <div class="modal-content">
+        <h2>🛒 سلتك</h2>
+        <div id="cartItems"><p style="color:var(--text-muted)">السلة فارغة</p></div>
+        <div class="modal-total" id="cartTotal">المجموع: 0 دج</div>
+        <h3 style="margin-bottom:10px;font-size:16px">📝 معلومات الطلب</h3>
+        <input id="cname" placeholder="الاسم الكامل *">
+        <input id="cphone" placeholder="رقم الهاتف *">
+        <select id="cwilaya"><option value="">اختر الولاية *</option><option>01 الجزائر</option><option>02 وهران</option><option>03 قسنطينة</option><option>04 عنابة</option><option>05 سطيف</option><option>06 الشلف</option><option>07 البليدة</option><option>08 بجاية</option><option>09 ورقلة</option><option>10 تيزي وزو</option><option>11 تلمسان</option><option>12 مستغانم</option><option>13 سكيكدة</option><option>14 معسكر</option><option>15 بسكرة</option><option>16 الجلفة</option><option>17 تيارت</option><option>18 البيض</option><option>19 الأغواط</option><option>20 غرداية</option><option>58 ميلة</option><option>59 عين الدفلى</option></select>
+        <input id="cbaladia" placeholder="البلدية *">
+        <input id="caddr" placeholder="العنوان (اختياري)">
+        <button class="order-btn" onclick="checkout()">✅ أكد الطلب</button>
+        <button class="close-btn" onclick="closeCart()">إغلاق</button>
+    </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let cart = [];
+function toast(msg) {
+    let t = document.getElementById('toast');
+    t.innerText = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+}
+function addCart(name, price) {
+    cart.push({name: name, price: price});
+    let el = document.getElementById('cartCount');
+    if (el) el.innerText = cart.length;
+    toast('✅ تمت الإضافة إلى السلة');
+}
+function openCart() {
+    renderCart();
+    document.getElementById('cartModal').classList.add('active');
+}
+function closeCart() {
+    document.getElementById('cartModal').classList.remove('active');
+}
+function renderCart() {
+    let items = document.getElementById('cartItems');
+    let total = 0;
+    if (!items) return;
+    if (cart.length === 0) {
+        items.innerHTML = '<p style="color:var(--text-muted)">السلة فارغة</p>';
+    } else {
+        items.innerHTML = cart.map((it, i) =>
+            `<div class="cart-item"><span>${it.name}</span><span>${it.price} دج <button onclick="removeItem(${i})" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:16px">✕</button></span></div>`
+        ).join('');
+        total = cart.reduce((s, it) => s + it.price, 0);
+    }
+    document.getElementById('cartTotal').innerText = 'المجموع: ' + total + ' دج';
+}
+function removeItem(i) {
+    cart.splice(i, 1);
+    document.getElementById('cartCount').innerText = cart.length;
+    renderCart();
+}
+function checkout() {
+    let name = document.getElementById('cname').value.trim();
+    let phone = document.getElementById('cphone').value.trim();
+    let wilaya = document.getElementById('cwilaya').value;
+    let baladia = document.getElementById('cbaladia').value.trim();
+    let addr = document.getElementById('caddr').value.trim();
+    if (!name || !phone || !wilaya || !baladia) {
+        alert('عمر الاسم، الهاتف، الولاية والبلدية'); return;
+    }
+    if (cart.length === 0) { alert('السلة فارغة'); return; }
+    let total = cart.reduce((s, it) => s + it.price, 0);
+    let items = cart.map(it => it.name + ' (' + it.price + ' دج)').join(', ');
+    let msg = '🔔 طلب جديد!%0A'
+        + '🏪 المتجر: Mohamed%0A'
+        + '👤 الاسم: ' + encodeURIComponent(name) + '%0A'
+        + '📱 الهاتف: ' + encodeURIComponent(phone) + '%0A'
+        + '📍 الولاية: ' + encodeURIComponent(wilaya) + '%0A'
+        + '🏠 البلدية: ' + encodeURIComponent(baladia) + '%0A'
+        + '📮 العنوان: ' + encodeURIComponent(addr) + '%0A'
+        + '🛒 المنتجات: ' + encodeURIComponent(items) + '%0A'
+        + '💰 المجموع: ' + total + ' دج';
+    fetch('https://api.telegram.org/bot8809626519:AAG-35pTmt6tV_JzQ2n_x7DMDtUs5MSVUXA/sendMessage?chat_id=6753022941&text=' + msg)
+        .then(r => r.json())
+        .then(d => {
+            if (d.ok) {
+                toast('✅ تم استلام طلبك!');
+                cart = []; document.getElementById('cartCount').innerText = 0;
+                closeCart();
+            } else {
+                window.open('https://wa.me/0775739854?text=' + msg);
+            }
+        })
+        .catch(() => {
+            window.open('https://wa.me/0775739854?text=' + msg);
+        });
+}
+</script>
+</body>
+</html>
