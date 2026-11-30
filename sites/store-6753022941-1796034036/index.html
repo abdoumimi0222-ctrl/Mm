@@ -180,7 +180,29 @@ input, select, textarea {
     
 </div>
 <h2 class="section-title">🎮 الحسابات والعروض المتاحة</h2>
-<div class="products"><div class="empty"><div style="font-size:60px">📦</div><p>لا توجد منتجات أو حسابات بعد</p></div></div>
+<div class="products"><div class="card">
+                <img src="https://raw.githubusercontent.com/abdoumimi0222-ctrl/Mm/main/sites/store-6753022941-1796034036/img/prod_1796034261.jpg" class="card-img" alt="Free Faire">
+                <div class="card-body">
+                    <h3 class="card-title">🌊 Free Faire</h3>
+                    <p class="card-desc">lvl64</p>
+                    <div class="price">10 دج</div>
+                    
+                <div class="gaming-actions">
+                    <a class="g-btn wa-btn" href="#contact" target="_blank" onclick="copyAccountInfo_0()">💬 واتساب (وصف + صورة)</a>
+                    <a class="g-btn ig-btn" href="#contact" target="_blank" onclick="copyAccountInfo_0()">📷 إنستغرام</a>
+                </div>
+                <button class="copy-btn" onclick="copyAccountInfo_0()">📋 نسخ الوصف ورابط الصورة</button>
+                <script>
+                function copyAccountInfo_0() {
+                    const txt = "🎮 طلب حساب/منتج من متجر mohamed:\n• الاسم: Free Faire\n• السعر: 10 دج\n• الوصف: lvl64\n• رابط الصورة: https://raw.githubusercontent.com/abdoumimi0222-ctrl/Mm/main/sites/store-6753022941-1796034036/img/prod_1796034261.jpg";
+                    if (navigator.clipboard) {
+                        navigator.clipboard.writeText(txt).then(() => toast('📋 تم نسخ الوصف والصورة!')).catch(() => {});
+                    }
+                }
+                </script>
+                
+                </div>
+            </div></div>
 <div id="contact"></div>
 
 <div class="toast" id="toast"></div>
