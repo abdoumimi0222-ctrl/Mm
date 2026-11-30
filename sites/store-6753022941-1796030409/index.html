@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>💻 màhamed</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:system-ui;background:#f5f5f5;text-align:center}
+header{background:linear-gradient(135deg,#000,#00ffcc);color:white;padding:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;max-width:600px;margin:auto}
+.card{background:white;border-radius:15px;padding:15px;box-shadow:0 2px 10px #0001}
+button{background:#00ffcc;color:white;border:none;padding:10px 15px;border-radius:20px;margin:5px;cursor:pointer;font-weight:bold}
+input,select{padding:12px;width:90%;border-radius:20px;border:1px solid #ddd;margin:6px;text-align:center}
+.box{background:white;margin:12px auto;max-width:600px;padding:15px;border-radius:15px}
+</style></head><body>
+<header><div style="font-size:50px">💻</div><h1>màhamed</h1><p>مرحبا بيك ✨ - حواسيب</p></header>
+<h2 style="margin:12px">🛍️ منتجاتنا</h2><div class="grid"><div class="card"><div style="font-size:50px">📱</div><h3>منتج 1</h3><p style="color:#00ffcc;font-weight:bold">5000 دج</p><button onclick="addCart('منتج 1',5000)">➕ أضف للسلة</button></div><div class="card"><div style="font-size:50px">💻</div><h3>منتج 2</h3><p style="color:#00ffcc;font-weight:bold">15000 دج</p><button onclick="addCart('منتج 2',15000)">➕ أضف للسلة</button></div><div class="card"><div style="font-size:50px">🎧</div><h3>منتج 3</h3><p style="color:#00ffcc;font-weight:bold">3000 دج</p><button onclick="addCart('منتج 3',3000)">➕ أضف للسلة</button></div><div class="card"><div style="font-size:50px">⌚</div><h3>منتج 4</h3><p style="color:#00ffcc;font-weight:bold">8000 دج</p><button onclick="addCart('منتج 4',8000)">➕ أضف للسلة</button></div><div class="card"><div style="font-size:50px">📷</div><h3>منتج 5</h3><p style="color:#00ffcc;font-weight:bold">20000 دج</p><button onclick="addCart('منتج 5',20000)">➕ أضف للسلة</button></div><div class="card"><div style="font-size:50px">🎮</div><h3>منتج 6</h3><p style="color:#00ffcc;font-weight:bold">12000 دج</p><button onclick="addCart('منتج 6',12000)">➕ أضف للسلة</button></div></div>
+<div class="box"><h3>🛒 سلتك (<span id="count">0</span>)</h3><div id="items">لا يوجد منتجات</div><p><b>المجموع: <span id="total">0</span> دج</b></p></div>
+<div class="box"><h3>📝 معلومات الطلب - عمرهم باش نوصلوك</h3>
+<input id="cname" placeholder="الاسم الكامل *"><input id="cphone" placeholder="رقم الهاتف *">
+<select id="cwilaya"><option>الولاية *</option><option>01 الجزائر</option><option>02 وهران</option><option>03 قسنطينة</option><option>04 عنابة</option><option>05 سطيف</option><option>06 الشلف</option><option>07 البليدة</option><option>08 بجاية</option><option>09 ورقلة</option><option>10 تيزي وزو</option><option>11 تلمسان</option><option>12 مستغانم</option><option>13 سكيكدة</option><option>14 معسكر</option><option>15 بسكرة</option><option>16 الجلفة</option><option>17 تيارت</option><option>18 البيض</option><option>19 الأغواط</option><option>20 غرداية</option><option>58 ميلة</option><option>59 عين الدفلى</option></select>
+<input id="cbaladia" placeholder="البلدية *">
+<input id="caddr" placeholder="العنوان بالضبط (اختياري)">
+<button style="padding:15px 30px;font-size:16px" onclick="checkout()">✅ أكد الطلب 🚀</button>
+<p id="msg" style="color:green;font-weight:bold;margin-top:10px"></p></div>
+<div class="box"><h3>من نحن</h3><p>màhamed - حواسيب - توصيل سريع لكل الولايات 🚚</p><a href="https://wa.me/0775739854"><button>💬 واتساب</button></a></div>
+<script>
+let cart=[];let total=0;
+function addCart(n,p){cart.push(n);total+=p;document.getElementById('count').innerText=cart.length;document.getElementById('total').innerText=total;document.getElementById('items').innerHTML=cart.join('<br>');}
+function checkout(){
+let n=document.getElementById('cname').value.trim();
+let ph=document.getElementById('cphone').value.trim();
+let w=document.getElementById('cwilaya').value;
+let b=document.getElementById('cbaladia').value.trim();
+if(!n||!ph||!b||cart.length==0){alert('عمر الاسم و الهاتف و البلدية و اختر منتج!');return;}
+let msg=`🔔 طلب جديد من متجر màhamed%0A🏪 المتجر: màhamed%0A👤 الاسم: ${n}%0A📱 الهاتف: ${ph}%0A📍 الولاية: ${w}%0A🏠 البلدية: ${b}%0A🛒 المنتجات: ${cart.join(', ')}%0A💰 المجموع: ${total} دج`;
+fetch(`https://api.telegram.org/bot8809626519:AAG-35pTmt6tV_JzQ2n_x7DMDtUs5MSVUXA/sendMessage?chat_id=6753022941&text=${msg}`).then(()=>{
+document.getElementById('msg').innerText='✅ تم استلام طلبك! راح نعيطولك - شكرا!';
+}).catch(()=>{
+window.open('https://wa.me/0775739854?text='+msg);
+});
+}
+</script></body></html>
