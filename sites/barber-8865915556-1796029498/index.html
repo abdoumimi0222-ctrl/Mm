@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حلويات</title>
+<style>
+:root{--c1:#ec4899;--c2:#f472b6;--bg:#050014;--text:#e0f7ff;--muted:#7dd3fc;--card:rgba(0,255,255,.05);--bd:rgba(0,255,255,.35);--rd:8px;--sh:0 0 30px rgba(0,255,255,.25)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh;overflow-x:hidden}
+nav{position:sticky;top:0;background:var(--bg);padding:14px 20px;border-bottom:1px solid var(--bd);z-index:100;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.logo{font-weight:800;color:var(--c1);font-size:1.05rem}
+nav a{color:var(--text);text-decoration:none;margin:0 8px;font-size:.9rem;opacity:.85}
+nav a:hover{opacity:1;color:var(--c1)}
+.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:70px 20px;background:radial-gradient(ellipse at center,#ec489933,#050014);position:relative;overflow:hidden}
+.av{width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.25);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;font-size:65px;margin-bottom:20px;border:4px solid rgba(255,255,255,.55);position:relative;z-index:2}
+.hero h1{font-size:clamp(2rem,5vw,2.9rem);color:#fff;margin-bottom:12px;font-weight:900;position:relative;z-index:2}
+.hero p{color:rgba(255,255,255,.95);font-size:1.05rem;max-width:600px;margin-bottom:25px;position:relative;z-index:2}
+.btn{background:#fff;color:var(--c1);padding:14px 38px;border-radius:50px;text-decoration:none;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.3);transition:.3s;position:relative;z-index:2;display:inline-block}
+.btn:hover{transform:translateY(-3px)}
+section{padding:65px 20px;max-width:1100px;margin:auto}
+.st{text-align:center;font-size:clamp(1.6rem,4vw,2rem);margin-bottom:40px;color:var(--c1);font-weight:800;position:relative}
+.st::after{content:"";display:block;width:80px;height:4px;margin:15px auto 0;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--rd);padding:26px 22px;transition:.4s;box-shadow:var(--sh)}
+.card:hover{transform:translateY(-6px);border-color:var(--c1)}
+.card .ci{font-size:2.5rem;margin-bottom:12px;display:block}
+.card h3{color:var(--c1);margin-bottom:8px;font-size:1.05rem}
+.card p{color:var(--muted);font-size:.93rem}
+.about{text-align:center;font-size:1.05rem;line-height:1.9;max-width:800px;margin:auto;padding:30px}
+.prod{text-align:center}
+.prod .pi{font-size:3rem;margin-bottom:10px}
+.price{color:var(--c2);font-weight:800;font-size:1.15rem;margin-top:8px}
+.buy{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:none;padding:10px 24px;border-radius:50px;margin-top:12px;cursor:pointer;font-weight:700;font-family:inherit;font-size:.9rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.mi{border-radius:10px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.2);background:#000;aspect-ratio:1}
+.mi img,.mi video{width:100%;height:100%;object-fit:cover;display:block}
+.team{text-align:center}
+.team .av{width:70px;height:70px;font-size:2rem;margin:0 auto 12px}
+.tst{background:var(--card);border:1px solid var(--bd);border-right:4px solid var(--c1);padding:20px;border-radius:12px;margin-bottom:12px}
+.tst .stars{color:#fbbf24;margin-bottom:8px}
+.tst p{color:var(--muted);font-style:italic;margin-bottom:10px}
+.tst b{color:var(--c1)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cgrid a{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:18px 14px;border-radius:12px;text-align:center;text-decoration:none;font-weight:700;transition:.3s;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.9rem}
+.cgrid a span:first-child{font-size:1.6rem}
+.cgrid a:hover{transform:translateY(-4px)}
+.wa-float{position:fixed;bottom:20px;left:20px;width:56px;height:56px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.6);z-index:99;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+footer{text-align:center;padding:35px 20px;border-top:1px solid var(--bd);color:var(--muted);font-size:.85rem}
+@media(max-width:600px){nav{padding:10px}section{padding:45px 15px}}
+</style>
+</head>
+<body>
+<nav><div class="logo">💈 حلويات</div><div><a href="#about">من نحن</a><a href="#services">خدمات</a><a href="#contact">اتصل</a></div></nav>
+<div class="hero"><div class="av">💈</div><h1>حلويات</h1><p>حلاق احترافي</p><a href="#contact" class="btn">تواصل ✨</a></div>
+<section id="about"><h2 class="st">من نحن</h2><div class="card about"><p>نقدم لكم أفضل الخدمات بأعلى معايير الجودة وأسعار منافسة.</p></div></section>
+<section id="services"><h2 class="st">خدماتنا</h2><div class="grid"><div class="card"><span class="ci">🎯</span><h3>خدمة 1</h3><p>جودة عالية وأسعار منافسة</p></div><div class="card"><span class="ci">💎</span><h3>خدمة 2</h3><p>جودة عالية وأسعار منافسة</p></div><div class="card"><span class="ci">🔥</span><h3>خدمة 3</h3><p>جودة عالية وأسعار منافسة</p></div><div class="card"><span class="ci">✨</span><h3>خدمة 4</h3><p>جودة عالية وأسعار منافسة</p></div></div></section>
+<section><h2 class="st">منتجاتنا</h2><div class="grid"><div class="card prod"><div class="pi">📦</div><h3>منتج 1</h3><p class='price'>1500 دج</p><button class="buy">اطلب</button></div><div class="card prod"><div class="pi">📦</div><h3>منتج 2</h3><p class='price'>2000 دج</p><button class="buy">اطلب</button></div><div class="card prod"><div class="pi">📦</div><h3>منتج 3</h3><p class='price'>3000 دج</p><button class="buy">اطلب</button></div></div></section>
+
+
+<section><h2 class="st">آراء الزبائن</h2>
+<div class="tst"><div class="stars">★★★★★</div><p>"خدمة ممتازة وتعامل راقي"</p><b>— أحمد ب.</b></div>
+<div class="tst"><div class="stars">★★★★★</div><p>"أفضل تجربة، سرعة وجودة"</p><b>— سارة م.</b></div>
+</section>
+<section id="contact"><h2 class="st">تواصل معنا</h2><div class="cgrid"><a href="#"><span>💬</span><span>تواصل</span></a></div></section>
+<footer>© 2026 حلويات — صنع بواسطة @Uhhg22_bot</footer>
+
+</body>
+</html>
